@@ -3526,7 +3526,8 @@
       return;
     }
 
-    if (!currentHall){
+    var inHall = currentHall && HALLS[currentHall].ids.indexOf(a.id) !== -1;
+    if (!inHall){
       for (var hk in HALLS){
         if (HALLS[hk].ids.indexOf(a.id) !== -1){ currentHall = hk; break; }
       }
