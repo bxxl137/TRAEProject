@@ -451,7 +451,7 @@
   }
   .code-label{font-family:var(--kai);font-size:9.5px;letter-spacing:.24em;color:rgba(243,234,216,.32);}
   .glass{
-    position:relative;width:100%;height:186px;border-radius:120px 120px 6px 6px;
+    position:relative;width:100%;height:232px;border-radius:120px 120px 6px 6px;
     border:1px solid rgba(201,162,90,.3);
     background:linear-gradient(180deg,rgba(201,162,90,.10),rgba(201,162,90,.015));
     display:grid;place-items:center;overflow:hidden;margin-bottom:18px;
@@ -462,6 +462,13 @@
     width:260px;height:260px;background:radial-gradient(circle,rgba(244,223,165,.2),transparent 65%);
   }
   .detail-icon{width:116px;height:116px;position:relative;z-index:1;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6));}
+  .detail-icon.has-photo{width:100%;height:100%;filter:none;}
+  .art-photo{position:relative;z-index:1;width:100%;height:100%;margin:0;padding:14px 18px 22px;display:flex;align-items:center;justify-content:center;}
+  .art-photo img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;
+    border:1px solid rgba(201,162,90,.42);box-shadow:0 16px 34px rgba(0,0,0,.6);background:#0b0906;}
+  .art-credit{font-family:var(--kai);font-size:9.5px;line-height:1.8;color:rgba(243,234,216,.36);margin:-4px 0 14px;}
+  .art-credit a{color:rgba(232,207,149,.72);text-decoration:underline;text-underline-offset:2px;}
+  .no-photo-tag{display:inline-block;margin-left:6px;padding:1px 5px;border:1px solid rgba(179,56,42,.55);color:rgba(232,207,149,.72);font-size:8.5px;letter-spacing:.1em;}
   .plinth{position:absolute;bottom:12px;width:130px;height:6px;border-radius:50%;background:linear-gradient(90deg,transparent,rgba(201,162,90,.5),transparent);}
   .caption{width:100%;text-align:center;}
   .eyebrow{font-family:var(--kai);font-size:10.5px;letter-spacing:.24em;color:rgba(232,207,149,.6);margin-bottom:6px;}
@@ -702,6 +709,7 @@
   body[data-theme] .spot{background:radial-gradient(circle,rgba(var(--glow-rgb),.22),transparent 65%);}
   body[data-theme] .code{border-color:rgba(var(--gold-rgb),.32);color:rgba(var(--gold-rgb),.85);}
   body[data-theme] .detail-icon{filter:var(--icon-filter);}
+  body[data-theme] .detail-icon.has-photo{filter:none;}
   body[data-theme] .desc{border-left-color:rgba(var(--accent-rgb),.7);}
   body[data-theme] #pips span.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 10px rgba(var(--accent-rgb),.55);}
   body[data-theme] #count{color:rgba(var(--gold-rgb),.92);}
@@ -823,6 +831,9 @@
     border:1px solid rgba(28,23,18,.14);background:rgba(255,255,255,.32);
   }
   .arc-icon svg{width:54px;height:54px;display:block;filter:var(--icon-filter);}
+  .arc-icon img{width:100%;height:100%;object-fit:cover;display:block;border:1px solid rgba(201,162,90,.4);border-radius:2px;background:#0b0906;}
+  .arc-credit{font-family:var(--kai);font-size:10.5px;line-height:1.9;color:rgba(243,234,216,.5);}
+  .arc-credit a{color:rgba(232,207,149,.78);text-decoration:underline;text-underline-offset:2px;}
   .arc-id{flex:1;min-width:0;}
   .arc-code{font-size:9.5px;letter-spacing:.26em;color:#8a7a60;margin-bottom:4px;}
   .arc-head h2{margin:0;font-family:var(--song);font-size:23px;letter-spacing:.12em;color:#241d15;}
@@ -1067,6 +1078,7 @@
   .cat-card:hover{transform:translateY(-3px);border-color:rgba(var(--accent-rgb),.55);background:rgba(var(--accent-rgb),.07);}
   .cat-icon{width:54px;height:54px;flex:0 0 54px;}
   .cat-icon svg{width:100%;height:100%;display:block;}
+  .cat-icon img{width:100%;height:100%;object-fit:cover;display:block;border:1px solid rgba(201,162,90,.35);border-radius:2px;background:#0b0906;}
   .cat-info{display:flex;flex-direction:column;min-width:0;flex:1;}
   .cat-code{font-size:8.5px;letter-spacing:.2em;color:rgba(var(--accent-rgb),.85);}
   .cat-name{font-family:var(--song);font-size:16px;letter-spacing:.08em;color:var(--gold-2);margin-top:3px;}
@@ -1255,6 +1267,7 @@
       <h1 id="artName"></h1>
       <div class="aka" id="artAka"></div>
       <p class="desc" id="artDesc"></p>
+      <div class="art-credit" id="artCredit"></div>
     </div>
 
     <div class="arc-mini">
@@ -1298,7 +1311,8 @@
     </form>
 
     <div class="fineprint">
-      史料底本：《汉书》《史记》中华书局点校本，《滕王阁序》通行本；出土数据引自江西省文物考古研究院公布资料。本页为互动演示，非官方展陈。
+      史料底本：《汉书》《史记》中华书局点校本，《滕王阁序》通行本；出土数据引自江西省文物考古研究院公布资料。本页为互动演示，非官方展陈。<br>
+      实物图片均标注来源页面与权利人，版权归原权利人所有，仅用于教学演示，未获商业授权；如需公开发布请替换为已授权素材。
     </div>
   </section>
 </main>
@@ -1454,6 +1468,8 @@
       meta: "西汉 · 海昏侯刘贺墓出土",
       seal: "金",
       icon: ICON_JIN,
+      photo: "assets/artifacts/jin.jpg",
+      credit: { source: "新华社《探访刘贺主墓，再说海昏侯》", rights: "新华社", url: "http://www.hhh.gov.cn/article/6894.html", note: "海昏侯墓出土金器，含马蹄金与金饼" },
       desc: "黄金铸成蹄形，中空。它不是日常找零的铜钱，而是一枚把祥瑞铸进形状里的国家金器。",
       hello: "我是海昏侯墓里的一块金子。\n你可以问我三件事——我只答三件，而且每一件都给你看史料。",
       qa: [
@@ -1514,6 +1530,8 @@
       meta: "西汉 · 海昏侯刘贺墓出土",
       seal: "钱",
       icon: ICON_QIAN,
+      photo: "assets/artifacts/qian.jpg",
+      credit: { source: "澎湃新闻《一团“泥巴”如何重新发现了海昏侯》", rights: "澎湃新闻", url: "http://www.hhh.gov.cn/article/9008.html", note: "海昏侯墓出土五铢钱" },
       desc: "圆形方孔，钱文「五铢」。它不只是零钱，更是汉代统一币制、按重量计值的证据。",
       hello: "我是一枚被埋了两千年的五铢钱。\n你可以问我三件事——我只答三件，每一件都给你看史料。",
       qa: [
@@ -1574,6 +1592,8 @@
       meta: "西汉 · 海昏侯刘贺墓出土",
       seal: "简",
       icon: ICON_JIAN,
+      photo: "assets/artifacts/lunyu.jpg",
+      credit: { source: "澎湃新闻《一团“泥巴”如何重新发现了海昏侯》", rights: "澎湃新闻", url: "http://www.hhh.gov.cn/article/9008.html", note: "海昏侯墓简牍清理现场" },
       desc: "一卷失传两千年的《论语》版本。它让「今天读的《论语》」第一次有了可对照的另一个汉代文本。",
       hello: "我是一卷差点失传的《论语》。\n你问我三件事，我只答三件——每一件都给你看史料。",
       qa: [
@@ -1634,6 +1654,8 @@
       meta: "唐 · 洪州（今江西南昌）",
       seal: "阁",
       icon: ICON_GE,
+      photo: "assets/artifacts/tengwangge.jpg",
+      credit: { source: "人民网图片频道（来源：新华社）《晨光尽染滕王阁》", rights: "新华社", url: "http://pic.people.com.cn/n1/2025/0707/c1016-40516410-4.html" },
       desc: "一座楼，一篇序。王勃把地理、时令与江天景色，压进了不足千字的篇幅。",
       hello: "我是一座因一篇序而出名的楼。\n你可以问我三件事——我只答三件，每一件都回到那篇序里。",
       qa: [
@@ -1694,6 +1716,8 @@
       meta: "碑刻 · 《滕王阁序》通行本",
       seal: "碑",
       icon: ICON_BEI,
+      photo: "assets/artifacts/xubei.jpg",
+      credit: { source: "滕王阁官网《滕王阁五层》", rights: "滕王阁景区", url: "http://www.cntwg.com/htm/screen/details-201512181520520.html", note: "主阁五层苏轼手书《滕王阁序》铜碑" },
       desc: "一篇写在宴席上的序，后来被刻进石头。文字从纸上走到碑上，也从一个场合变成了一个传统。",
       hello: "我是一块刻着文章的石头。\n你可以问我三件事——我只答三件，每一件都查得到原文。",
       qa: [
@@ -1754,6 +1778,8 @@
       meta: "西汉 · 海昏侯刘贺墓出土",
       seal: "饼",
       icon: ICON_BING,
+      photo: "assets/artifacts/jinbing.jpg",
+      credit: { source: "澎湃新闻《一团“泥巴”如何重新发现了海昏侯》", rights: "澎湃新闻", url: "http://www.hhh.gov.cn/article/9008.html", note: "海昏侯墓出土金饼展陈" },
       desc: "圆如饼，重以斤计。它不是日常零钱，而是汉代“上币”体系里的黄金。",
       hello: "我是一枚被压成饼状的金子。\n你可以问我三件事——我只答三件，每一件都给你看史料。",
       qa: [
@@ -1814,6 +1840,8 @@
       meta: "西汉 · 海昏侯刘贺墓出土",
       seal: "钟",
       icon: ICON_ZHONG,
+      photo: "assets/artifacts/bianzhong.jpg",
+      credit: { source: "澎湃新闻《一团“泥巴”如何重新发现了海昏侯》", rights: "澎湃新闻", url: "http://www.hhh.gov.cn/article/9008.html", note: "海昏侯墓出土编钟展陈" },
       desc: "大小成列，一钟双音。它既是乐器，也是身份与礼制的刻度。",
       hello: "我是一组青铜钟。\n你可以问我三件事——我只答三件，每一件都查得到出处。",
       qa: [
@@ -1874,6 +1902,8 @@
       meta: "西汉 · 海昏侯刘贺墓出土",
       seal: "玉",
       icon: ICON_YU,
+      photo: "assets/artifacts/yubi.jpg",
+      credit: { source: "《江西南昌西汉海昏侯刘贺墓出土玉器》图版", rights: "江西省文物考古研究院", url: "http://www.hhh.gov.cn/article/2222.html", note: "谷纹玉璧" },
       desc: "圆环中有孔，古人以璧礼天。它把信仰、身份与丧葬，收进一个圆形里。",
       hello: "我是一枚玉璧。\n你可以问我三件事——我只答三件，每一件都回到古礼。",
       qa: [
@@ -1934,6 +1964,8 @@
       meta: "西汉 · 海昏侯刘贺墓出土",
       seal: "镜",
       icon: ICON_JING,
+      photo: "assets/artifacts/yijing.jpg",
+      credit: { source: "新华社《听文物讲故事｜最早的孔子像出现在2000多年前的一件家具上》", rights: "南昌汉代海昏侯国遗址博物馆（供图）", url: "http://www.hhh.gov.cn/article/6719.html", note: "孔子徒人图漆衣镜复制件" },
       desc: "一面照衣的镜子，镜背却画着孔子与弟子。日用之物，被写成了一个小小的课堂。",
       hello: "我是一面两千年前的衣镜。\n你可以问我三件事——我只答三件，每一件都落在文字上。",
       qa: [
@@ -2909,6 +2941,20 @@
     return "";
   }
 
+  function artifactThumb(a){
+    if (a.photo) return '<img src="' + a.photo + '" alt="' + a.name + '实物照片" loading="lazy">';
+    return a.icon;
+  }
+
+  function creditHtml(a){
+    if (!a.credit){
+      return '<span class="no-photo-tag">暂无可用授权图源</span>　本页保留线描图标，不以外站图片替代。';
+    }
+    var note = a.credit.note ? '（' + a.credit.note + '）' : '';
+    return '实物照片：<a href="' + a.credit.url + '" target="_blank" rel="noopener">' + a.credit.source + '</a>' + note +
+           '　权利人：' + a.credit.rights;
+  }
+
   function renderCategories(){
     categoryList.innerHTML = "";
     CATEGORIES.forEach(function(cat){
@@ -2918,7 +2964,7 @@
       sec.className = "cat-sec";
       var cards = items.map(function(a){
         return '<button class="cat-card" type="button" data-theme="' + a.id + '" data-id="' + a.id + '">' +
-          '<span class="cat-icon">' + a.icon + '</span>' +
+          '<span class="cat-icon">' + artifactThumb(a) + '</span>' +
           '<span class="cat-info">' +
             '<span class="cat-code">' + (CODES[a.id] || "") + '</span>' +
             '<span class="cat-name">' + a.name + '</span>' +
@@ -3320,7 +3366,11 @@
     guideBtn.hidden = false;
 
     $("artEyebrow").textContent = a.meta;
-    $("artIcon").innerHTML = a.icon;
+    $("artIcon").className = a.photo ? "detail-icon has-photo" : "detail-icon";
+    $("artIcon").innerHTML = a.photo
+      ? '<figure class="art-photo"><img src="' + a.photo + '" alt="' + a.name + '实物照片"></figure>'
+      : a.icon;
+    $("artCredit").innerHTML = creditHtml(a);
     $("artName").textContent = a.name;
     $("artAka").textContent = a.aka;
     $("artDesc").textContent = a.desc;
@@ -3488,7 +3538,9 @@
   function buildArchive(){
     if (!current) return;
     var ex = EXTRAS[current.id] || { arc: { era: "—", mat: "—", site: "—", docs: "—", tags: [] } };
-    $("arcIcon").innerHTML = current.icon;
+    $("arcIcon").innerHTML = current.photo
+      ? '<img src="' + current.photo + '" alt="' + current.name + '实物照片">'
+      : current.icon;
     $("arcCode").textContent = CODES[current.id] || "";
     $("arcName").textContent = current.name;
     $("arcAka").textContent = current.aka;
@@ -3522,6 +3574,7 @@
       '<div class="arc-sec">档案关键词</div><div class="arc-tags">' + tags + '</div>' +
       '<div class="arc-sec">三问索引</div>' + qs +
       '<div class="arc-sec">史料清单</div>' + srcs +
+      '<div class="arc-sec">实物图片来源</div><div class="arc-credit">' + creditHtml(current) + '</div>' +
       '<p class="arc-note">本档案只收录本页可核对的史料信息与考古公布数据；尺寸、重量等未逐件核实的数据不在此列，避免用精确口吻说不确定的事。</p>';
 
     var btns = arcBody.querySelectorAll(".arc-q");
